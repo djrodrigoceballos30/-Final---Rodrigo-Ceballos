@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ejercicio 2 - Inicio de sesión</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Inicio de sesión</h1>
+
+        <p class="subtitulo">
+            Ingresa tus datos de usuario
+        </p>
+
+        <form method="POST" action="/ejercicio2">
+
+            <label for="usuario">Usuario</label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Ingresa tu usuario"
+                required
+            >
+
+            <label for="contrasena">Contraseña</label>
+
+            <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Ingresa tu contraseña"
+                required
+            >
+
+            <button type="submit" class="boton">
+                Ingresar
+            </button>
+
+        </form>
+
+        {% if mensaje %}
+
+            <div class="exito">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+        <a href="/" class="volver">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</body>
+</html>
